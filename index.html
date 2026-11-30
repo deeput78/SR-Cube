@@ -1368,7 +1368,7 @@ body::after{background-position:center bottom!important;background-size:min(80vw
       <p>A healthy choice. Certified organic staples from farmers we know, for kitchens across Karnataka.</p>
     </div>
     <div><h4>Shop</h4><ul class="flinks" id="flinks"></ul></div>
-    <div><h4>Help</h4><ul class="flinks"><li><a href="#stores">Delivery in Bangalore</a></li><li><a href="#stores">Store locations</a></li><li><a href="#farmers">Our farmers</a></li><li><a href="#shop">All products</a></li></ul></div>
+    <div><h4>Help</h4><ul class="flinks"><li><a href="#stores">Delivery in Bangalore</a></li><li><a href="#stores">Store locations</a></li><li><a href="#farmers">Our farmers</a></li><li><a href="#shop">All products</a></li><li><a href="contact.html">Contact us</a></li><li><a href="shipping-policy.html">Shipping &amp; delivery</a></li><li><a href="refund-policy.html">Refunds &amp; cancellation</a></li><li><a href="terms.html">Terms &amp; conditions</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></div>
     <div><h4>Contact</h4><ul class="flinks"><li><i data-ic="chat"></i>+91 75575 51333</li><li><i data-ic="mail"></i>care@srcubeorganics.com</li><li><i data-ic="map"></i>Bagodi Square, Raichur Koppal Road, Gangavathi 583227</li></ul></div>
   </div>
   <div class="wrap fbar">
@@ -2979,7 +2979,8 @@ function renderStepPay(b, f){
     <div class="sra-card"><h3>Choose a payment method</h3>
     <label class="sra-pay ${CO.payment === 'online' ? 'on' : ''}"><input type="radio" name="coP" value="online" ${CO.payment === 'online' ? 'checked' : ''}><div><b>Pay online</b><p>Secure payment by Razorpay</p><div class="sra-meth"><span>UPI</span><span>Google Pay</span><span>PhonePe</span><span>Paytm</span><span>Cards</span><span>Net banking</span><span>Wallets</span></div></div></label>
     ${CFG.codEnabled ? `<label class="sra-pay ${CO.payment === offline.k ? 'on' : ''}"><input type="radio" name="coP" value="${offline.k}" ${CO.payment === offline.k ? 'checked' : ''}><div><b>${offline.n}</b><p>${offline.d}</p></div></label>` : ''}</div>
-    <div class="sra-card sra-pd"><div class="tot" style="border:0;margin:0;padding:0"><span>Amount payable</span><span>${inr(t.total)}</span></div></div>`;
+    <div class="sra-card sra-pd"><div class="tot" style="border:0;margin:0;padding:0"><span>Amount payable</span><span>${inr(t.total)}</span></div></div>
+    <p class="sra-muted" style="padding:0 4px">By placing this order you agree to our <a href="terms.html" target="_blank">Terms</a>, <a href="refund-policy.html" target="_blank">Refund &amp; cancellation</a> and <a href="shipping-policy.html" target="_blank">Shipping</a> policies and our <a href="privacy.html" target="_blank">Privacy policy</a>.</p>`;
   b.onchange = e => { if(e.target.name === 'coP'){ CO.payment = e.target.value; draw(); } };
   f.innerHTML = `<div class="sra-ft"><div class="amt"><b>${inr(t.total)}</b><small>${t.count} items</small></div><button class="sra-btn brand" id="coPay" style="padding:14px 26px">${CO.payment === 'online' ? 'Pay ' + inr(t.total) : 'Place order'}</button></div>`;
   $('#coPay').onclick = () => placeOrder(lines, t);

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SR Cube Orders</title>
+<script src="config.js"></script>
+<style>
+:root{--ink:#1d1d1f;--ink2:#6e6e73;--line:#e6e6eb;--bg:#f4f4f6;--brand:#037a3e;--warn:#9a5b00;--bad:#b3261e;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#0b0b0b;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px}
+header h1{font-size:18px;margin:0;flex:1;letter-spacing:-.01em}header h1 small{font-weight:500;opacity:.6;margin-left:8px;font-size:13px}
+header button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.demo{background:#fff6e5;color:#7a4a00;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;line-height:1.45}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:14px;padding:14px 16px}.kpi small{color:var(--ink2);font-size:12px;font-weight:600}.kpi b{display:block;font-size:24px;margin-top:4px;letter-spacing:-.02em}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button i{font-style:normal;opacity:.6;margin-left:4px}
+.bar input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;background:#fff}
+.list{display:grid;gap:8px}
+.row{background:#fff;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:150px 1fr 120px 130px 110px;gap:12px;align-items:center;cursor:pointer;border:1px solid transparent}
+.row:hover{border-color:var(--line)}
+.row b{font-size:14px}.row small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}
+.pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:#f1f1f3;color:var(--ink2);white-space:nowrap}
+.pill.new{background:#e8f0fe;color:#1a56c4}.pill.ok{background:#eef6f1;color:var(--brand)}.pill.warn{background:#fff6e5;color:var(--warn)}.pill.bad{background:#fdecea;color:var(--bad)}
+@media (max-width:760px){.row{grid-template-columns:1fr auto}.row .c3,.row .c4{display:none}}
+.empty{text-align:center;color:var(--ink2);padding:60px 20px;background:#fff;border-radius:14px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10;display:none}.scrim.on{display:block}
+.det{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);z-index:11;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.det.on{transform:none}
+.det .hd{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.det .hd h2{flex:1;font-size:17px;margin:0}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:#f1f1f3;font-size:16px}
+.det .bd{flex:1;overflow:auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px}.card h3{font-size:14px;margin:0 0 8px}
+.it{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;border-top:1px solid #f2f2f4}.it:first-of-type{border:0}
+.tot{display:flex;justify-content:space-between;font-weight:800;padding-top:10px;margin-top:6px;border-top:1px dashed #ddd}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:0;border-radius:999px;padding:12px 16px;font-weight:700;font-size:14px;background:var(--ink);color:#fff}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.r{background:#fff;color:var(--bad);border:1px solid #f1c9c5}.btn.br{background:var(--brand)}
+.btn:disabled{opacity:.4}
+.hist{font-size:13px;color:var(--ink2);line-height:1.7}
+.login{max-width:380px;margin:60px auto;background:#fff;border-radius:18px;padding:24px}
+.login h2{margin:0 0 6px}.login input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:17px;margin:14px 0 8px}
+.login .btn{width:100%}.err{color:var(--bad);font-size:13px;min-height:18px}
+@media print{header,.bar,.kpis,.list,.demo,.scrim,.det .hd,.acts,.noprint{display:none!important}.det{position:static;transform:none;width:auto}body,.det,.card{background:#fff}}
+</style>
+</head>
+<body>
+<header><h1>SR Cube Orders <small id="mode"></small></h1><button id="refresh">Refresh</button><button id="logout" hidden>Log out</button></header>
+<main id="main"></main>
+<div class="scrim" id="scrim"></div>
+<aside class="det" id="det"><div class="hd"><h2 id="dt">Order</h2><button class="x" id="dx" aria-label="Close">✕</button></div><div class="bd" id="db"></div></aside>
+<script>
+(function(){
+const CFG = window.SR_CONFIG || {}; const LIVE = !!(CFG.firebase && CFG.firebase.apiKey);
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr = n => '₹' + Math.round(n || 0).toLocaleString('en-IN');
+const fmt = t => t ? new Date(t).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}) : '';
+const NAME = {pending_payment:'Awaiting payment', placed:'New', packed:'Packed', shipped:'Out for delivery', ready:'Ready for pickup', delivered:'Delivered', cancelled:'Cancelled'};
+const CLS = {placed:'new', packed:'warn', shipped:'warn', ready:'warn', delivered:'ok', cancelled:'bad', pending_payment:''};
+const PAY = {paid:'Paid online', cod:'Cash on delivery', pay_at_store:'Pay at store', pending:'Not paid', failed:'Payment failed', refunded:'Refunded', refund_pending:'Refund pending', collected:'Collected'};
+let orders = [], tab = 'placed', q = '', fb = null, unsub = null;
+$('#mode').textContent = LIVE ? '' : '· demo';
+
+/* ---------- data ---------- */
+const demo = {
+  load(){ try { orders = (JSON.parse(localStorage.getItem('sr-acc-orders')) || []).slice().sort((a,b) => b.createdAt - a.createdAt); } catch(e){ orders = []; } render(); },
+  async setStatus(id, s){ const all = JSON.parse(localStorage.getItem('sr-acc-orders')) || []; const o = all.find(x => x.id === id); if(!o) return;
+    o.status = s; o.history = (o.history || []).concat({status:s, at:Date.now()}); if(s === 'cancelled' && o.paymentStatus === 'paid') o.paymentStatus = 'refunded';
+    localStorage.setItem('sr-acc-orders', JSON.stringify(all)); demo.load(); }
+};
+async function startLive(){
+  const v = '10.12.2', base = 'https://www.gstatic.com/firebasejs/' + v + '/';
+  for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js','firebase-functions-compat.js']) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = base + f; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  firebase.initializeApp(CFG.firebase);
+  fb = {auth:firebase.auth(), db:firebase.firestore(), fn:firebase.app().functions(CFG.functionsRegion || 'asia-south1')};
+  fb.auth.onAuthStateChanged(async u => {
+    $('#logout').hidden = !u;
+    if(!u) return loginScreen();
+    const adm = await fb.db.collection('admins').doc(u.uid).get().catch(() => null);
+    if(!adm || !adm.exists){ $('#main').innerHTML = `<div class="login"><h2>Not a shop team account</h2><p>This number (${esc(u.phoneNumber)}) is not on the shop team list.</p><p style="font-size:13px;color:#6e6e73">Owner: add this user ID in Firebase › Firestore › <b>admins</b>:<br><code>${esc(u.uid)}</code></p></div>`; return; }
+    if(unsub) unsub();
+    unsub = fb.db.collection('orders').orderBy('createdAt', 'desc').limit(500).onSnapshot(s => {
+      orders = s.docs.map(d => { const x = d.data(), ts = t => t && t.toMillis ? t.toMillis() : t; return Object.assign({}, x, {id:d.id, createdAt:ts(x.createdAt), history:(x.history || []).map(h => ({status:h.status, at:ts(h.at)}))}); });
+      render(); if($('#det').classList.contains('on')) openDet($('#det').dataset.id);
+    });
+  });
+}
+function loginScreen(){
+  $('#main').innerHTML = `<div class="login"><h2>Shop team login</h2><p style="color:#6e6e73;margin:0">Enter your mobile number to receive a code.</p>
+    <input id="lp" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"><div class="err" id="le"></div><button class="btn" id="lb">Send code</button><div id="rc"></div></div>`;
+  let conf = null; const v = new firebase.auth.RecaptchaVerifier('lb', {size:'invisible'});
+  $('#lb').onclick = async () => {
+    try { if(!conf){ const p = $('#lp').value.replace(/\D/g, ''); if(!/^[6-9]\d{9}$/.test(p)) return $('#le').textContent = 'Enter a valid number';
+        conf = await fb.auth.signInWithPhoneNumber('+91' + p, v); $('#lp').value = ''; $('#lp').placeholder = '6-digit code'; $('#lp').maxLength = 6; $('#lb').textContent = 'Verify'; $('#le').textContent = ''; }
+      else await conf.confirm($('#lp').value.trim()); }
+    catch(e){ $('#le').textContent = conf ? 'Wrong code, try again' : 'Could not send the code'; }
+  };
+}
+async function setStatus(id, s){
+  if(!LIVE) return demo.setStatus(id, s);
+  try { await fb.fn.httpsCallable('adminUpdateStatus')({orderId:id, status:s}); } catch(e){ alert(e.message); }
+}
+
+/* ---------- views ---------- */
+const flow = o => o.mode === 'pickup' ? ['placed','packed','ready','delivered'] : ['placed','packed','shipped','delivered'];
+function render(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const live = orders.filter(o => o.status !== 'pending_payment');
+  const todays = live.filter(o => o.createdAt >= today.getTime() && o.status !== 'cancelled');
+  const counts = s => live.filter(o => s === 'all' || (s === 'active' ? ['packed','shipped','ready'].includes(o.status) : o.status === s)).length;
+  const TABS = [['placed','New'],['active','In progress'],['delivered','Delivered'],['cancelled','Cancelled'],['all','All']];
+  let list = live.filter(o => tab === 'all' || (tab === 'active' ? ['packed','shipped','ready'].includes(o.status) : o.status === tab));
+  if(q){ const k = q.toLowerCase(); list = list.filter(o => (o.id + ' ' + (o.customer && o.customer.name) + ' ' + (o.customer && o.customer.phone) + ' ' + (o.address ? o.address.phone + ' ' + o.address.pincode : '')).toLowerCase().includes(k)); }
+  $('#main').innerHTML = `${LIVE ? '' : '<div class="demo"><b>Demo mode.</b> This dashboard shows orders placed on the website <b>in this same browser</b>. Once Firebase is connected it shows every customer\'s order live.</div>'}
+    <div class="kpis"><div class="kpi"><small>Today's orders</small><b>${todays.length}</b></div><div class="kpi"><small>Today's sales</small><b>${inr(todays.reduce((a,o) => a + o.total, 0))}</b></div>
+      <div class="kpi"><small>New, to pack</small><b>${counts('placed')}</b></div><div class="kpi"><small>In progress</small><b>${counts('active')}</b></div></div>
+    <div class="bar"><div class="tabs">${TABS.map(([k,n]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${n}<i>${counts(k)}</i></button>`).join('')}</div>
+      <input id="q" placeholder="Search order ID, name, phone, pincode" value="${esc(q)}"></div>
+    <div class="list">${list.length ? list.map(o => `<div class="row" data-id="${o.id}"><div><b>${esc(o.id)}</b><small>${fmt(o.createdAt)}</small></div>
+      <div><b>${esc(o.customer && o.customer.name || (o.address && o.address.name) || '')}</b><small>${esc(o.mode === 'pickup' ? 'Pickup · ' + o.store : 'Delivery · ' + (o.address ? o.address.pincode : ''))} · ${o.count || o.items.length} items</small></div>
+      <div class="c3"><b>${inr(o.total)}</b><small>${PAY[o.paymentStatus] || ''}</small></div><div class="c4"><span class="pill ${CLS[o.status]}">${NAME[o.status]}</span></div>
+      <div style="text-align:right"><span class="pill ${CLS[o.status]}">${NAME[o.status]}</span></div></div>`).join('') : '<div class="empty">No orders here yet.</div>'}</div>`;
+  $('#q').oninput = e => { q = e.target.value; const p = e.target.selectionStart; render(); $('#q').focus(); $('#q').setSelectionRange(p, p); };
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if(t){ tab = t.dataset.tab; render(); return; }
+  const r = e.target.closest('.row'); if(r){ openDet(r.dataset.id); return; }
+  const s = e.target.closest('[data-set]'); if(s){ const st = s.dataset.set; if(st === 'cancelled' && s.dataset.sure !== '1'){ s.dataset.sure = '1'; s.textContent = 'Tap again to confirm cancel' + (s.dataset.paid ? ' (refunds payment)' : ''); return; } setStatus($('#det').dataset.id, st).then(() => openDet($('#det').dataset.id)); }
+});
+function openDet(id){
+  const o = orders.find(x => x.id === id); if(!o) return;
+  const f = flow(o), i = f.indexOf(o.status), next = f[i + 1];
+  const nextLabel = {packed:'Mark packed', shipped:'Out for delivery', ready:'Ready for pickup', delivered: o.mode === 'pickup' ? 'Picked up' : 'Mark delivered'}[next];
+  const phone = (o.customer && o.customer.phone || '').replace(/\D/g, '').replace(/^(\d{10})$/, '91$1');
+  const msg = encodeURIComponent(`Hi ${o.customer && o.customer.name || ''}, your SR Cube Organics order ${o.id} is now: ${NAME[o.status]}.`);
+  $('#det').dataset.id = id; $('#dt').textContent = o.id;
+  $('#db').innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill ${CLS[o.status]}">${NAME[o.status]}</span><span style="color:#6e6e73;font-size:13px">${fmt(o.createdAt)}</span></div></div>
+    <div class="card"><h3>Customer</h3><div>${esc(o.customer && o.customer.name)} · ${esc(o.customer && o.customer.phone)}</div>
+      ${o.mode === 'pickup' ? `<div style="margin-top:6px"><b>Pickup:</b> ${esc(o.store)}</div>` : `<div style="margin-top:6px"><b>Deliver to:</b> ${esc(o.address.name)} · ${esc(o.address.phone)}<br>${esc([o.address.house, o.address.street, o.address.landmark && 'Near ' + o.address.landmark, o.address.city, o.address.state + ' ' + o.address.pincode].filter(Boolean).join(', '))}</div>`}</div>
+    <div class="card"><h3>Items</h3>${o.items.map(x => `<div class="it"><span>${esc(x.name)} <span style="color:#6e6e73">${esc(x.size || '')} × ${x.qty}</span></span><b>${inr(x.price * x.qty)}</b></div>`).join('')}
+      <div class="it"><span>Delivery</span><span>${o.delivery ? inr(o.delivery) : 'Free'}</span></div><div class="tot"><span>Total</span><span>${inr(o.total)}</span></div>
+      <div style="margin-top:8px;font-size:13px"><b>Payment:</b> ${PAY[o.paymentStatus] || o.paymentStatus}${o.paymentId ? ' · ' + esc(o.paymentId) : ''}</div></div>
+    <div class="card noprint"><h3>History</h3><div class="hist">${(o.history || []).map(h => `${NAME[h.status] || h.status} — ${fmt(h.at)}`).join('<br>')}</div></div>
+    <div class="acts noprint">${next && o.status !== 'cancelled' ? `<button class="btn br" data-set="${next}" style="grid-column:1/-1">${nextLabel}</button>` : ''}
+      ${phone ? `<a class="btn g" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${msg}">WhatsApp customer</a>` : ''}
+      <button class="btn g" onclick="print()">Print packing slip</button>
+      ${['placed','packed','ready','shipped'].includes(o.status) ? `<button class="btn r" data-set="cancelled" ${o.paymentStatus === 'paid' ? 'data-paid="1"' : ''} style="grid-column:1/-1">Cancel order</button>` : ''}</div>`;
+  $('#det').classList.add('on'); $('#scrim').classList.add('on');
+}
+const close = () => { $('#det').classList.remove('on'); $('#scrim').classList.remove('on'); };
+$('#dx').onclick = close; $('#scrim').onclick = close; document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+$('#refresh').onclick = () => LIVE ? render() : demo.load();
+$('#logout').onclick = () => fb && fb.auth.signOut();
+if(LIVE) startLive(); else { demo.load(); addEventListener('storage', demo.load); }
+})();
+</script>
+</body>
+</html>
